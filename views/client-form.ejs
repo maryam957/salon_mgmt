@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= isEdit ? 'Edit' : 'Add' %> Client - Salon Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1><%= isEdit ? 'Edit' : 'Add New' %> Client</h1>
+        
+        <% if (message) { %>
+            <div class="message"><%= message %></div>
+        <% } %>
+
+        <form method="POST" action="<%= isEdit ? '/api/client/' + formData.Client_ID : '/api/client' %>">
+            <div class="form-group">
+                <label>Name:</label>
+                <input type="text" name="name" value="<%= formData.Name || formData.name || '' %>" required>
+                <% errors.forEach(err => { %>
+                    <% if (err.path === 'name') { %>
+                        <div class="error"><%= err.msg %></div>
+                    <% } %>
+                <% }) %>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number:</label>
+                <input type="text" name="phone_number" value="<%= formData.Phone_Number || formData.phone_number || '' %>" required>
+                <% errors.forEach(err => { %>
+                    <% if (err.path === 'phone_number') { %>
+                        <div class="error"><%= err.msg %></div>
+                    <% } %>
+                <% }) %>
+            </div>
+
+            <div class="form-group">
+                <label>Birthday:</label>
+                <input type="date" name="birthday" value="<%= formData.Birthday ? new Date(formData.Birthday).toISOString().split('T')[0] : (formData.birthday || '') %>">
+            </div>
+
+            <div class="form-group">
+                <label>Age:</label>
+                <input type="number" name="age" value="<%= formData.Age || formData.age || '' %>" required>
+                <% errors.forEach(err => { %>
+                    <% if (err.path === 'age') { %>
+                        <div class="error"><%= err.msg %></div>
+                    <% } %>
+                <% }) %>
+            </div>
+
+            <div class="form-group">
+                <label>Preferred Service:</label>
+                <input type="text" name="preferred_service" value="<%= formData.Preferred_Service || formData.preferred_service || '' %>">
+            </div>
+
+            <button type="submit"><%= isEdit ? 'Update' : 'Add' %> Client</button>
+            <a href="/api/client/list" class="btn-back">Back to List</a>
+            <a href="/" class="btn-back">Back to Menu</a>
+        </form>
+    </div>
+</body>
+</html>

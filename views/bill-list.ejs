@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bills - Salon Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Bills & Payments</h1>
+        
+        <% if (message) { %>
+            <div class="message"><%= message %></div>
+        <% } %>
+        
+        <div class="actions">
+            <a href="/api/bill/form" class="btn">Generate New Bill</a>
+            <a href="/" class="btn-back">Back to Menu</a>
+        </div>
+
+        <% if (bills.length === 0) { %>
+            <p>No bills generated yet.</p>
+        <% } else { %>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bill ID</th>
+                        <th>Date</th>
+                        <th>Client</th>
+                        <th>Phone</th>
+                        <th>Total</th>
+                        <th>Discount</th>
+                        <th>Tax</th>
+                        <th>Final Amount</th>
+                        <th>Payment Method</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% bills.forEach(bill => { %>
+                        <tr>
+                            <td><%= bill.Bill_ID %></td>
+                            <td><%= new Date(bill.Bill_Date).toLocaleString() %></td>
+                            <td><%= bill.Client_Name %></td>
+                            <td><%= bill.Phone_Number %></td>
+                            <td>Rs. <%= parseFloat(bill.Total_Amount).toFixed(2) %></td>
+                            <td>Rs. <%= parseFloat(bill.Discount_Amount).toFixed(2) %></td>
+                            <td>Rs. <%= parseFloat(bill.Tax_Amount).toFixed(2) %></td>
+                            <td><strong>Rs. <%= parseFloat(bill.Final_Amount).toFixed(2) %></strong></td>
+                            <td><%= bill.Payment_Method %></td>
+                            <td><span class="status-<%= bill.Payment_Status.toLowerCase() %>"><%= bill.Payment_Status %></span></td>
+                            <td class="actions">
+                                <a href="/api/bill/view/<%= bill.Bill_ID %>" class="btn-view">View</a>
+                                <a href="/api/bill/delete/<%= bill.Bill_ID %>" class="btn-delete" onclick="return confirm('Delete this bill?')">Delete</a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        <% } %>
+    </div>
+</body>
+</html>

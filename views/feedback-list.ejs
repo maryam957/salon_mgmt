@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Feedback - Salon Management</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        .stars { color: #ffc107; font-size: 1.2em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Customer Feedback</h1>
+        
+        <% if (message) { %>
+            <div class="message"><%= message %></div>
+        <% } %>
+        
+        <div class="actions">
+            <a href="/api/feedback/form" class="btn">Add New Feedback</a>
+            <a href="/" class="btn-back">Back to Menu</a>
+        </div>
+
+        <% if (feedbacks.length === 0) { %>
+            <p>No feedback submitted yet.</p>
+        <% } else { %>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Date</th>
+                        <th>Client</th>
+                        <th>Phone</th>
+                        <th>Service</th>
+                        <th>Rating</th>
+                        <th>Comments</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% feedbacks.forEach(fb => { %>
+                        <tr>
+                            <td><%= fb.Feedback_ID %></td>
+                            <td><%= new Date(fb.Feedback_Date).toLocaleDateString() %></td>
+                            <td><%= fb.Client_Name %></td>
+                            <td><%= fb.Phone_Number %></td>
+                            <td><%= fb.Service_Name || 'N/A' %></td>
+                            <td class="stars">
+                                <%= '★'.repeat(fb.Rating) %><%= '☆'.repeat(5 - fb.Rating) %>
+                            </td>
+                            <td><%= fb.Comments ? (fb.Comments.substring(0, 50) + (fb.Comments.length > 50 ? '...' : '')) : 'No comments' %></td>
+                            <td class="actions">
+                                <a href="/api/feedback/view/<%= fb.Feedback_ID %>" class="btn-view">View</a>
+                                <a href="/api/feedback/delete/<%= fb.Feedback_ID %>" class="btn-delete" onclick="return confirm('Delete this feedback?')">Delete</a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        <% } %>
+    </div>
+</body>
+</html>

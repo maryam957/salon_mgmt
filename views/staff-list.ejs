@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Staff List - Salon Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Staff Management</h1>
+        
+        <% if (message) { %>
+            <div class="message"><%= message %></div>
+        <% } %>
+        
+        <div class="actions">
+            <a href="/api/staff/form" class="btn">Add New Staff</a>
+            <a href="/" class="btn-back">Back to Menu</a>
+        </div>
+
+        <% if (staff.length === 0) { %>
+            <p>No staff members found.</p>
+        <% } else { %>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>CNIC</th>
+                        <th>Age</th>
+                        <th>Category</th>
+                        <th>Employment Type</th>
+                        <th>Manager ID</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% staff.forEach(member => { %>
+                        <tr>
+                            <td><%= member.Staff_ID %></td>
+                            <td><%= member.Name %></td>
+                            <td><%= member.CNIC %></td>
+                            <td><%= member.Age %></td>
+                            <td><%= member.Category %></td>
+                            <td><%= member.Employment_Type %></td>
+                            <td><%= member.Manager_ID || 'N/A' %></td>
+                            <td class="actions">
+                                <a href="/api/staff/edit/<%= member.Staff_ID %>" class="btn-edit">Edit</a>
+                                <a href="/api/staff/delete/<%= member.Staff_ID %>" class="btn-delete" onclick="return confirm('Delete this staff member?')">Delete</a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        <% } %>
+    </div>
+</body>
+</html>

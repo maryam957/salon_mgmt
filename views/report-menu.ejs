@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reports - Salon Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Management Reports</h1>
+        
+        <% if (message) { %>
+            <div class="message"><%= message %></div>
+        <% } %>
+
+        <div class="menu">
+            <a href="/api/report/revenue" class="report-card">
+                <h3>📊 Revenue Report</h3>
+                <p>View total revenue, monthly trends, and payment methods</p>
+            </a>
+
+            <a href="/api/report/appointments" class="report-card">
+                <h3>📅 Appointments Report</h3>
+                <p>View appointment statistics, staff performance, and popular services</p>
+            </a>
+
+            <a href="/api/report/clients" class="report-card">
+                <h3>👥 Clients Report</h3>
+                <p>View client statistics, top customers, and demographics</p>
+            </a>
+        </div>
+
+        <div class="actions" style="margin-top: 30px;">
+            <a href="/" class="btn-back">Back to Menu</a>
+        </div>
+    </div>
+
+    <style>
+        .report-card {
+            display: block;
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s;
+        }
+        .report-card:hover {
+            border-color: #007bff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+        .report-card h3 { margin: 0 0 10px 0; color: #007bff; }
+        .report-card p { margin: 0; color: #666; }
+    </style>
+</body>
+</html>

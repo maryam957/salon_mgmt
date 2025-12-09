@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Appointment List - Salon Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Appointment List</h1>
+        
+        <% if (message) { %>
+            <div class="message"><%= message %></div>
+        <% } %>
+        
+        <div class="actions">
+            <a href="/api/appointment/form" class="btn">Book New Appointment</a>
+            <a href="/" class="btn-back">Back to Menu</a>
+        </div>
+
+        <% if (appointments.length === 0) { %>
+            <p>No appointments scheduled yet.</p>
+        <% } else { %>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Date & Time</th>
+                        <th>Client</th>
+                        <th>Phone</th>
+                        <th>Staff</th>
+                        <th>Service</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% appointments.forEach(apt => { %>
+                        <tr>
+                            <td><%= apt.Appointment_ID %></td>
+                            <td><%= new Date(apt.Date_Time).toLocaleString() %></td>
+                            <td><%= apt.Client_Name %></td>
+                            <td><%= apt.Phone_Number %></td>
+                            <td><%= apt.Staff_Name %></td>
+                            <td><%= apt.Service_Name %></td>
+                            <td>Rs. <%= apt.Price %></td>
+                            <td><span class="status-<%= apt.Status.toLowerCase() %>"><%= apt.Status %></span></td>
+                            <td class="actions">
+                                <a href="/api/appointment/edit/<%= apt.Appointment_ID %>" class="btn-edit">Edit</a>
+                                <% if (apt.Status !== 'Cancelled') { %>
+                                    <a href="/api/appointment/cancel/<%= apt.Appointment_ID %>" class="btn-warning" onclick="return confirm('Cancel this appointment?')">Cancel</a>
+                                <% } %>
+                                <a href="/api/appointment/delete/<%= apt.Appointment_ID %>" class="btn-delete" onclick="return confirm('Delete this appointment permanently?')">Delete</a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        <% } %>
+    </div>
+</body>
+</html>

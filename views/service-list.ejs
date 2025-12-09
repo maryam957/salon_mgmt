@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Service List - Salon Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Service Management</h1>
+        
+        <% if (message) { %>
+            <div class="message"><%= message %></div>
+        <% } %>
+        
+        <div class="actions">
+            <a href="/api/service/form" class="btn">Add New Service</a>
+            <a href="/" class="btn-back">Back to Menu</a>
+        </div>
+
+        <% if (services.length === 0) { %>
+            <p>No services found.</p>
+        <% } else { %>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Service Name</th>
+                        <th>Price (Rs.)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% services.forEach(service => { %>
+                        <tr>
+                            <td><%= service.Service_ID %></td>
+                            <td><%= service.Name %></td>
+                            <td>Rs. <%= service.Price ? parseFloat(service.Price).toFixed(2) : '0.00' %></td>
+                            <td class="actions">
+                                <a href="/api/service/edit/<%= service.Service_ID %>" class="btn-edit">Edit</a>
+                                <a href="/api/service/delete/<%= service.Service_ID %>" class="btn-delete" onclick="return confirm('Delete this service?')">Delete</a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        <% } %>
+    </div>
+</body>
+</html>

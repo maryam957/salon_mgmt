@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= isEdit ? 'Edit' : 'Add' %> Inventory - Salon Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1><%= isEdit ? 'Edit' : 'Add' %> Inventory Item</h1>
+        
+        <% if (message) { %>
+            <div class="message"><%= message %></div>
+        <% } %>
+
+        <form method="POST" action="<%= isEdit ? '/api/inventory/' + formData.Item_ID : '/api/inventory' %>">
+            <div class="form-group">
+                <label>Item Name:</label>
+                <input type="text" name="name" value="<%= formData.Name || formData.name || '' %>" required>
+                <% errors.forEach(err => { %>
+                    <% if (err.path === 'name') { %>
+                        <div class="error"><%= err.msg %></div>
+                    <% } %>
+                <% }) %>
+            </div>
+
+            <div class="form-group">
+                <label>Quantity:</label>
+                <input type="number" name="quantity" value="<%= formData.Quantity || formData.quantity || '' %>" required min="0">
+                <% errors.forEach(err => { %>
+                    <% if (err.path === 'quantity') { %>
+                        <div class="error"><%= err.msg %></div>
+                    <% } %>
+                <% }) %>
+            </div>
+
+            <div class="form-group">
+                <label>Minimum Quantity (Alert Level):</label>
+                <input type="number" name="minimum_required" value="<%= formData.Minimum_Required || formData.minimum_required || 10 %>" min="0">
+            </div>
+
+            <div class="form-group">
+                <label>Cost (Rs.):</label>
+                <input type="number" step="0.01" name="cost" value="<%= formData.Cost || formData.cost || 0 %>" min="0">
+            </div>
+
+            <button type="submit"><%= isEdit ? 'Update' : 'Add' %> Item</button>
+            <a href="/api/inventory/list" class="btn-back">Back to List</a>
+            <a href="/" class="btn-back">Back to Menu</a>
+        </form>
+    </div>
+</body>
+</html>

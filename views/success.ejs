@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Success ✨</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        .success-box {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: bounceIn 0.6s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .success-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: rotate 0.6s ease-in-out;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .success-box h1 {
+            color: #ea66d0;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .success-box h1::after {
+            content: '';
+        }
+
+        .success-box p {
+            color: #6b6372;
+            font-size: 18px;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-direction: column;
+        }
+
+        .action-buttons a {
+            background: rgba(255, 255, 255, 0.95);
+            color: #ea66d0;
+            padding: 18px 30px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 14px;
+        }
+
+        .action-buttons a:hover {
+            background: linear-gradient(135deg, #ea66d0 0%, #6b6372 100%);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(234, 102, 208, 0.4);
+        }
+
+        .action-buttons a:first-child {
+            background: linear-gradient(135deg, #ea66d0 0%, #6b6372 100%);
+            color: white;
+        }
+
+        .action-buttons a:first-child:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(234, 102, 208, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-box">
+            <div class="success-icon">🎉</div>
+            <h1>Success!</h1>
+            <p><%= message %></p>
+        </div>
+        
+        <div class="action-buttons">
+            <% if (returnUrl) { %>
+                <a href="<%= returnUrl %>">Add Another</a>
+            <% } %>
+            <a href="/">Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

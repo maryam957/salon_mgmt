@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Provide Feedback - Salon Management</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        .rating { font-size: 2em; direction: rtl; display: inline-block; }
+        .rating input { display: none; }
+        .rating label { color: #ddd; cursor: pointer; }
+        .rating label:hover, .rating label:hover ~ label, .rating input:checked ~ label { color: #ffc107; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Provide Feedback</h1>
+        
+        <% if (message) { %>
+            <div class="message"><%= message %></div>
+        <% } %>
+
+        <% if (errors.length > 0) { %>
+            <% errors.forEach(err => { %>
+                <div class="error"><%= err.msg %></div>
+            <% }) %>
+        <% } %>
+
+        <form method="POST" action="/api/feedback">
+            <div class="form-group">
+                <label>Client:</label>
+                <select name="client_id" required>
+                    <option value="">Select Client</option>
+                    <% clients.forEach(client => { %>
+                        <option value="<%= client.Client_ID %>" <%= formData.client_id == client.Client_ID ? 'selected' : '' %>>
+                            <%= client.Name %>
+                        </option>
+                    <% }) %>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Appointment (Optional):</label>
+                <select name="appointment_id">
+                    <option value="">Select Appointment</option>
+                    <% appointments.forEach(apt => { %>
+                        <option value="<%= apt.Appointment_ID %>" <%= formData.appointment_id == apt.Appointment_ID ? 'selected' : '' %>>
+                            <%= apt.Client_Name %> - <%= apt.Service_Name %> - <%= new Date(apt.Date_Time).toLocaleDateString() %>
+                        </option>
+                    <% }) %>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Service (Optional):</label>
+                <select name="service_id">
+                    <option value="">Select Service</option>
+                    <% services.forEach(service => { %>
+                        <option value="<%= service.Service_ID %>" <%= formData.service_id == service.Service_ID ? 'selected' : '' %>>
+                            <%= service.Name %>
+                        </option>
+                    <% }) %>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Rating (1-5 stars):</label>
+                <div class="rating">
+                    <input type="radio" name="rating" value="5" id="star5" <%= formData.rating == 5 ? 'checked' : '' %> required>
+                    <label for="star5">★</label>
+                    <input type="radio" name="rating" value="4" id="star4" <%= formData.rating == 4 ? 'checked' : '' %>>
+                    <label for="star4">★</label>
+                    <input type="radio" name="rating" value="3" id="star3" <%= formData.rating == 3 ? 'checked' : '' %>>
+                    <label for="star3">★</label>
+                    <input type="radio" name="rating" value="2" id="star2" <%= formData.rating == 2 ? 'checked' : '' %>>
+                    <label for="star2">★</label>
+                    <input type="radio" name="rating" value="1" id="star1" <%= formData.rating == 1 ? 'checked' : '' %>>
+                    <label for="star1">★</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Comments:</label>
+                <textarea name="comments" rows="5" placeholder="Share your experience..."><%= formData.comments || '' %></textarea>
+            </div>
+
+            <button type="submit">Submit Feedback</button>
+            <a href="/api/feedback/list" class="btn-back">Back to List</a>
+            <a href="/" class="btn-back">Back to Menu</a>
+        </form>
+    </div>
+</body>
+</html>

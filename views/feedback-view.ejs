@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feedback Details - Salon Management</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        .stars { color: #ffc107; font-size: 2em; }
+        .feedback-card { background: white; padding: 20px; border: 1px solid #ddd; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Feedback Details</h1>
+
+        <div class="feedback-card">
+            <h3>Feedback #<%= feedback.Feedback_ID %></h3>
+            <p><strong>Date:</strong> <%= new Date(feedback.Feedback_Date).toLocaleString() %></p>
+            <p><strong>Client:</strong> <%= feedback.Client_Name %></p>
+            <p><strong>Phone:</strong> <%= feedback.Phone_Number %></p>
+            <% if (feedback.Service_Name) { %>
+                <p><strong>Service:</strong> <%= feedback.Service_Name %></p>
+            <% } %>
+            <% if (feedback.Appointment_Date) { %>
+                <p><strong>Appointment Date:</strong> <%= new Date(feedback.Appointment_Date).toLocaleString() %></p>
+            <% } %>
+            
+            <div style="margin: 20px 0;">
+                <strong>Rating:</strong>
+                <div class="stars">
+                    <%= '★'.repeat(feedback.Rating) %><%= '☆'.repeat(5 - feedback.Rating) %>
+                </div>
+            </div>
+
+            <div style="margin: 20px 0;">
+                <strong>Comments:</strong>
+                <p style="white-space: pre-wrap;"><%= feedback.Comments || 'No comments provided' %></p>
+            </div>
+        </div>
+
+        <div class="actions">
+            <a href="/api/feedback/list" class="btn-back">Back to Feedback List</a>
+            <a href="/" class="btn-back">Back to Menu</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Salon Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Salon Management System</h1>
+        <p style="text-align: center; color: #666; margin-bottom: 30px;">Complete Business Management Solution</p>
+        
+        <div class="menu">
+            <!-- UC-1: Register Customer -->
+            <a href="/client">
+                <strong>👥 Manage Clients</strong>
+                <small>Register, view, update customers</small>
+            </a>
+            
+            <!-- UC-2 & UC-3: Book/Cancel Appointments -->
+            <a href="/appointment">
+                <strong>📅 Appointments</strong>
+                <small>Book, cancel, view appointments</small>
+            </a>
+            
+            <!-- UC-4: Generate Bill -->
+            <a href="/bills">
+                <strong>💰 Billing & Payments</strong>
+                <small>Generate bills, record payments</small>
+            </a>
+            
+            <!-- UC-5: Update Inventory -->
+            <a href="/inventory">
+                <strong>📦 Inventory Management</strong>
+                <small>Manage stock, track products</small>
+            </a>
+            
+            <!-- UC-7: Provide Feedback -->
+            <a href="/feedback">
+                <strong>⭐ Customer Feedback</strong>
+                <small>View and manage feedback</small>
+            </a>
+            
+            <!-- UC-6: View Reports -->
+            <a href="/reports">
+                <strong>📊 Reports & Analytics</strong>
+                <small>Revenue, clients, inventory reports</small>
+            </a>
+
+            <a href="/staff">
+                <strong>👔 Staff Management</strong>
+                <small>View and manage staff members</small>
+            </a>
+            
+            <a href="/service">
+                <strong>✂️ Service Management</strong>
+                <small>View and manage services</small>
+            </a>
+        </div>
+    </div>
+
+    <style>
+        .menu { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 20px; 
+            margin: 20px 0; 
+        }
+        .menu a {
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px 20px;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .menu a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        .menu a strong {
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+        .menu a small {
+            opacity: 0.9;
+            font-size: 0.85em;
+        }
+        h1 { text-align: center; color: #333; margin-bottom: 10px; }
+    </style>
+</body>
+</html>

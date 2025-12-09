@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clients Report - Salon Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>👥 Clients Report</h1>
+
+        <% if (clientStats) { %>
+            <div class="report-summary">
+                <div class="stat-card"><h3>Total Clients</h3><p class="stat-number"><%= clientStats.Total_Clients %></p></div>
+                <div class="stat-card"><h3>Average Age</h3><p class="stat-number"><%= clientStats.Average_Age ? parseFloat(clientStats.Average_Age).toFixed(1) : 'N/A' %></p></div>
+                <div class="stat-card"><h3>Active Clients</h3><p class="stat-number"><%= clientStats.Clients_With_Appointments %></p></div>
+            </div>
+        <% } %>
+
+        <h2>Top Clients</h2>
+        <table>
+            <thead><tr><th>Name</th><th>Phone</th><th>Total Appointments</th><th>Completed</th><th>Total Spent</th></tr></thead>
+            <tbody>
+                <% topClients.forEach(c => { %>
+                    <tr><td><%= c.Name %></td><td><%= c.Phone_Number %></td><td><%= c.Total_Appointments %></td><td><%= c.Completed_Appointments %></td><td>Rs. <%= c.Total_Spent %></td></tr>
+                <% }) %>
+            </tbody>
+        </table>
+
+        <h2>Age Distribution</h2>
+        <table>
+            <thead><tr><th>Age Group</th><th>Count</th></tr></thead>
+            <tbody>
+                <% ageDistribution.forEach(a => { %>
+                    <tr><td><%= a.Age_Group %></td><td><%= a.Count %></td></tr>
+                <% }) %>
+            </tbody>
+        </table>
+
+        <div class="actions">
+            <a href="/api/report/menu" class="btn-back">Back to Reports</a>
+            <a href="/" class="btn-back">Back to Menu</a>
+        </div>
+    </div>
+    <style>
+        .report-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 20px 0; }
+        .stat-card { background: white; padding: 20px; border: 2px solid #007bff; border-radius: 8px; text-align: center; }
+        .stat-card h3 { margin: 0 0 10px 0; color: #666; font-size: 0.9em; }
+        .stat-number { font-size: 2em; font-weight: bold; color: #007bff; margin: 0; }
+    </style>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= isEdit ? 'Edit' : 'Book' %> Appointment - Salon Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1><%= isEdit ? 'Edit' : 'Book' %> Appointment</h1>
+        
+        <% if (message) { %>
+            <div class="message"><%= message %></div>
+        <% } %>
+
+        <% if (errors.length > 0) { %>
+            <% errors.forEach(err => { %>
+                <div class="error"><%= err.msg %></div>
+            <% }) %>
+        <% } %>
+
+        <form method="POST" action="<%= isEdit ? '/api/appointment/' + formData.Appointment_ID : '/api/appointment' %>">
+            <div class="form-group">
+                <label>Client:</label>
+                <select name="client_id" required>
+                    <option value="">Select Client</option>
+                    <% clients.forEach(client => { %>
+                        <option value="<%= client.Client_ID %>" <%= (formData.Client_ID || formData.client_id) == client.Client_ID ? 'selected' : '' %>>
+                            <%= client.Name %><% if (client.Phone_Number) { %> - <%= client.Phone_Number %><% } %>
+                        </option>
+                    <% }) %>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Staff:</label>
+                <select name="staff_id" required>
+                    <option value="">Select Staff</option>
+                    <% staff.forEach(s => { %>
+                        <option value="<%= s.Staff_ID %>" <%= (formData.Staff_ID || formData.staff_id) == s.Staff_ID ? 'selected' : '' %>>
+                            <%= s.Name %><% if (s.Category) { %> - <%= s.Category %><% } %>
+                        </option>
+                    <% }) %>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Service:</label>
+                <select name="service_id" required>
+                    <option value="">Select Service</option>
+                    <% services.forEach(service => { %>
+                        <option value="<%= service.Service_ID %>" <%= (formData.Service_ID || formData.service_id) == service.Service_ID ? 'selected' : '' %>>
+                            <%= service.Name %><% if (service.Price) { %> - Rs. <%= service.Price %><% } %>
+                        </option>
+                    <% }) %>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Date & Time:</label>
+                <input type="datetime-local" name="date_time" value="<%= formData.Date_Time || formData.date_time || '' %>" required>
+            </div>
+
+            <% if (isEdit) { %>
+            <div class="form-group">
+                <label>Status:</label>
+                <select name="status" required>
+                    <option value="Ongoing" <%= formData.Status === 'Ongoing' ? 'selected' : '' %>>Ongoing</option>
+                    <option value="Completed" <%= formData.Status === 'Completed' ? 'selected' : '' %>>Completed</option>
+                    <option value="Cancelled" <%= formData.Status === 'Cancelled' ? 'selected' : '' %>>Cancelled</option>
+                </select>
+            </div>
+            <% } %>
+
+            <div class="form-group">
+                <label>Notes:</label>
+                <textarea name="notes" rows="3"><%= formData.Notes || formData.notes || '' %></textarea>
+            </div>
+
+            <button type="submit"><%= isEdit ? 'Update' : 'Book' %> Appointment</button>
+            <a href="/api/appointment/list" class="btn-back">Back to List</a>
+            <a href="/" class="btn-back">Back to Menu</a>
+        </form>
+    </div>
+</body>
+</html>

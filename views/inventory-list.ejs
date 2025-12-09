@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inventory List - Salon Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Inventory Management</h1>
+        
+        <% if (message) { %>
+            <div class="message"><%= message %></div>
+        <% } %>
+        
+        <div class="actions">
+            <a href="/api/inventory/form" class="btn">Add New Item</a>
+            <a href="/api/inventory/low-stock" class="btn-warning">Low Stock Items</a>
+            <a href="/" class="btn-back">Back to Menu</a>
+        </div>
+
+        <% if (inventory.length === 0) { %>
+            <p>No inventory items found.</p>
+        <% } else { %>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Item Name</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Min Quantity</th>
+                        <th>Cost</th>
+                        <th>Total Value</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% inventory.forEach(item => { %>                        <tr class="<%= item.Quantity <= item.Minimum_Required ? 'low-stock' : '' %>">
+                            <td><%= item.Item_ID %></td>
+                            <td><%= item.Name %></td>
+                            <td><%= item.Category || 'N/A' %></td>
+                            <td><%= item.Quantity %></td>
+                            <td><%= item.Minimum_Required %></td>
+                            <td>Rs. <%= item.Cost ? parseFloat(item.Cost).toFixed(2) : '0.00' %></td>
+                            <td>Rs. <%= item.Cost ? (item.Quantity * parseFloat(item.Cost)).toFixed(2) : '0.00' %></td>
+                            <td>
+                                <% if (item.Quantity <= item.Minimum_Required) { %>
+                                    <span class="status-cancelled">Low Stock</span>
+                                <% } else if (item.Quantity <= item.Minimum_Required * 2) { %>
+                                    <span class="status-ongoing">Medium</span>
+                                <% } else { %>
+                                    <span class="status-completed">Good</span>
+                                <% } %>
+                            </td>
+                            <td class="actions">
+                                <a href="/api/inventory/edit/<%= item.Item_ID %>" class="btn-edit">Edit</a>
+                                <a href="/api/inventory/delete/<%= item.Item_ID %>" class="btn-delete" onclick="return confirm('Delete this item?')">Delete</a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        <% } %>
+    </div>
+</body>
+</html>
